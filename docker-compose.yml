@@ -13,9 +13,8 @@ services:
       DB_HOST: mongodb # ¡Importante! Usa el nombre del servicio de la DB
       DB_PORT: 27017
       DB_DATABASE: nest_todo_app
-      MONGODB_URI: mongodb://mongodb:27017/nest-todo-app # Añadido para que NestJS lo lea
-      # DB_USERNAME: tu_usuario_db # Descomentar y configurar si tu DB lo requiere
-      # DB_PASSWORD: tu_password_db # Descomentar y configurar si tu DB lo requiere
+      MONGODB_URI: MONGODB_URI=mongodb+srv://samuel1219189_db_user:Colombia2025@cluster0.oeszwec.mongodb.net/nest-react-todo-app?retryWrites=true&w=majority&appName=Cluster0 # Añadido para que NestJS lo lea
+    
     depends_on:
       - mongodb # Asegura que la DB se inicie antes que el backend
 
@@ -27,13 +26,5 @@ services:
       - "8080:80" # Mapea el puerto 8080 de tu máquina al 80 del contenedor (Nginx)
     depends_on:
       - backend # Asegura que el backend se inicie antes que el frontend
-
-  mongodb:
-    image: mongo:latest # Usa la imagen oficial de MongoDB
-    ports:
-      - "27017:27017" # Mapea el puerto 27017 de tu máquina al 27017 del contenedor
-    volumes:
-      - mongodb_data:/data/db # Persistencia de datos para MongoDB
-
 volumes:
-  mongodb_data: # Define el volumen para la persistencia de datos de MongoDB
+  mongodb_data: # Define el volumen para la persistencia de datos de MongoDBsigo 

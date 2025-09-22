@@ -16,8 +16,20 @@ const App: React.FC = () => {
 
   useEffect(() => {
     const fetchTasks = async () => {
-      const tasks = await getTasks();
-      setTasks(tasks);
+      try {
+        const data = await getTasks();
+        // Verificamos si la respuesta de la API es realmente un arreglo
+        if (Array.isArray(data)) {
+          setTasks(data);
+        } else {
+          // Si no es un arreglo, dejamos las tareas como un arreglo vacío para evitar errores.
+          console.warn("La API no devolvió un arreglo. Se recibió:", data);
+          setTasks([]);
+        }
+      } catch (error) {
+        console.error("Error al obtener las tareas:", error);
+        setTasks([]); // En caso de error de red, también aseguramos un arreglo vacío.
+      }
     };
     fetchTasks();
   }, []);
